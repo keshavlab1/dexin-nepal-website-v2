@@ -52,6 +52,30 @@
     "topCategory": "DXN Coffee"
   },
   {
+    "id": "lemonzhi",
+    "name": "DXN Lemonzhi",
+    "type": "Coffee",
+    "description": "",
+    "image": "images/products/coffee/upcoming/lemonzhi.jpg",
+    "packageSize": "20 g sachet × 25 per bag",
+    "status": "upcoming",
+    "featured": false,
+    "upcoming": true,
+    "published": true
+  },
+  {
+    "id": "zhimocha",
+    "name": "DXN Zhimocha",
+    "type": "Coffee",
+    "description": "",
+    "image": "images/products/coffee/upcoming/zhimocha.jpg",
+    "packageSize": "20 g sachet × 25 per bag",
+    "status": "upcoming",
+    "featured": false,
+    "upcoming": true,
+    "published": true
+  },
+  {
     "id": "ganocelium-gl-90",
     "name": "Ganocelium (GL)-90 Capsule",
     "type": "Nutraceuticals",
@@ -269,30 +293,6 @@
     "description": "Reishi Mushroom Powder. Ingredients: Ganoderma Lucidum Mycelium 42.0 g (60%); Ganoderma Lucidum Fruit body 28.0 g (40%). Dosage: Mix 1 scoop – 1 2/3 scoops (3.0 g- 5.0 g) of powder with 100 ml of warm water. Stir well and consume immediately once daily. Category in Nepal: Dietary Supplement. Caution: This product is not a drug. Shelf Life: 36 months from the MFG. Date. Storage: Store in a cool and dry place. Keep away from moisture. Avoid direct heat and sunlight. Colour: Light Brown to Dark Brown.",
     "image": "",
     "packageSize": "70 g",
-    "status": "upcoming",
-    "featured": false,
-    "upcoming": true,
-    "published": true
-  },
-  {
-    "id": "lemonzhi",
-    "name": "DXN Lemonzhi",
-    "type": "Coffee",
-    "description": "",
-    "image": "",
-    "packageSize": "20 g sachet × 25 per bag",
-    "status": "upcoming",
-    "featured": false,
-    "upcoming": true,
-    "published": true
-  },
-  {
-    "id": "zhimocha",
-    "name": "DXN Zhimocha",
-    "type": "Coffee",
-    "description": "",
-    "image": "",
-    "packageSize": "20 g sachet × 25 per bag",
     "status": "upcoming",
     "featured": false,
     "upcoming": true,
