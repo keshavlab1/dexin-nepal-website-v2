@@ -3,25 +3,29 @@
     "name": "Cocoa Drink Premix with Ganoderma Extract (Cocozhi)",
     "type": "Coffee",
     "status": "current",
-    "description": "Cocozhi is formulated from the finest cocoa with Ganoderma extract. Besides the excellent Cocoa aroma, the stimulating effect of Ganoderma will make you healthy. Pour the Cocozhi powder in a cup, add hot water/milk and stir. Enjoy the drink Cocozhi. Cocozhi is a delicious Cold Drink too. Ingredients: Sugar, Non Dairy Creamer, Cocoa powder, Vanilla Flavour, Skimmed milk powder, Malt extract and Ganoderma extract (0.6%). Direction: Pour the contents of Cocozhi in a cup, add 150 ml hot water/milk and stir. Suitable for: Drinking (Beverage). Category in Nepal: DFTQC. Caution: NA. Shelf Life: Best Before 36 months from the MFG. Date. Storage: Keep in a cool and Dry Place. Physical Appearance: Pre-Mix Powder form. Colour: Dark Brown."
+    "description": "Cocozhi is formulated from the finest cocoa with Ganoderma extract. Besides the excellent Cocoa aroma, the stimulating effect of Ganoderma will make you healthy. Pour the Cocozhi powder in a cup, add hot water/milk and stir. Enjoy the drink Cocozhi. Cocozhi is a delicious Cold Drink too. Ingredients: Sugar, Non Dairy Creamer, Cocoa powder, Vanilla Flavour, Skimmed milk powder, Malt extract and Ganoderma extract (0.6%). Direction: Pour the contents of Cocozhi in a cup, add 150 ml hot water/milk and stir. Suitable for: Drinking (Beverage). Category in Nepal: DFTQC. Caution: NA. Shelf Life: Best Before 36 months from the MFG. Date. Storage: Keep in a cool and Dry Place. Physical Appearance: Pre-Mix Powder form. Colour: Dark Brown.",
+    "packageSize": "25 g pack × 20 per bag"
   },
   "cordyceps-coffee-3-in-1": {
     "name": "Coffee Drink Premix With Cordyceps Powder (Cordyceps Coffee 3 in 1)",
     "type": "Coffee",
     "status": "current",
-    "description": "DXN Cordyceps Coffee 3 in 1 is a mixture of Coffee Powder and Cordyceps. Pour Lingzhi Coffee powder in a cup, add hot water and stir well to enjoy the original taste of DXN Cordyceps Coffee. Ingredients: Sugar, Non Dairy Creamer, Instant Coffee, Mocha Flavour and Cordyceps (0.31%). Direction: Pour the contents of DXN Cordyceps coffee 3 in 1 into a cup, add 150 ml hot water and stir well. Suitable for: Drinking (Beverage). Category in Nepal: DFTQC. Caution: NA. Shelf Life: Best Before 36 months from the MFG. Date. Storage: Keep in a cool and Dry Place. Physical Appearance: Pre-Mix Powder form. Colour & Taste: Dark Brown and Coffee taste."
+    "description": "DXN Cordyceps Coffee 3 in 1 is a mixture of Coffee Powder and Cordyceps. Pour Lingzhi Coffee powder in a cup, add hot water and stir well to enjoy the original taste of DXN Cordyceps Coffee. Ingredients: Sugar, Non Dairy Creamer, Instant Coffee, Mocha Flavour and Cordyceps (0.31%). Direction: Pour the contents of DXN Cordyceps coffee 3 in 1 into a cup, add 150 ml hot water and stir well. Suitable for: Drinking (Beverage). Category in Nepal: DFTQC. Caution: NA. Shelf Life: Best Before 36 months from the MFG. Date. Storage: Keep in a cool and Dry Place. Physical Appearance: Pre-Mix Powder form. Colour & Taste: Dark Brown and Coffee taste.",
+    "packageSize": "20 g sachet × 25 per bag"
   },
   "lingzhi-coffee-2-in-1": {
     "name": "Lingzhi Coffee 2 in 1",
     "type": "Coffee",
     "status": "current",
-    "description": "DXN Lingzhi Coffee 2 in 1 is a sugar-free instant black coffee blend with Ganoderma lucidum extract, also known as Lingzhi or Reishi mushroom. With no added sugar or creamer, it offers a bold black-coffee taste with a subtle earthy note from the Ganoderma extract. The convenient sachet format is easy to prepare: empty the contents into a cup, add hot water, and stir well. Check the product packaging for the exact ingredient list, pack size, preparation directions, and storage information."
+    "description": "DXN Lingzhi Coffee 2 in 1 is a sugar-free instant black coffee blend with Ganoderma lucidum extract, also known as Lingzhi or Reishi mushroom. With no added sugar or creamer, it offers a bold black-coffee taste with a subtle earthy note from the Ganoderma extract. The convenient sachet format is easy to prepare: empty the contents into a cup, add hot water, and stir well. Check the product packaging for the exact ingredient list, pack size, preparation directions, and storage information.",
+    "packageSize": "5 g pack × 20 per bag"
   },
   "lingzhi-coffee-3-in-1": {
     "name": "Coffee Drink Premix with Ganoderma Extract Lingzhi Coffee 3 in 1",
     "type": "Coffee",
     "status": "current",
-    "description": "DXN Lingzhi Coffee 3 in 1 is a mixture of Coffee Powder and Ganoderma mushroom. Pour Lingzhi Coffee powder in a cup, add hot water and stir well to enjoy the original taste of DXN Lingzhi Coffee. Ingredients: Sugar, Non Dairy Creamer, Instant Coffee, Cocoa powder, Vanilla flavour and Ganoderma extract (0.25%). Direction: Pour the contents of DXN lingzhi coffee 3 in 1 into a cup, add 150 ml hot water and stir well. Suitable for: Drinking (Beverage). Category in Nepal: DFTQC. Caution: NA. Shelf Life: Best Before 36 months from the MFG. Date. Storage: Keep in a cool and Dry Place. Physical Appearance: Pre-Mix Powder form. Colour & Taste: Brown and Coffee taste."
+    "description": "DXN Lingzhi Coffee 3 in 1 is a mixture of Coffee Powder and Ganoderma mushroom. Pour Lingzhi Coffee powder in a cup, add hot water and stir well to enjoy the original taste of DXN Lingzhi Coffee. Ingredients: Sugar, Non Dairy Creamer, Instant Coffee, Cocoa powder, Vanilla flavour and Ganoderma extract (0.25%). Direction: Pour the contents of DXN lingzhi coffee 3 in 1 into a cup, add 150 ml hot water and stir well. Suitable for: Drinking (Beverage). Category in Nepal: DFTQC. Caution: NA. Shelf Life: Best Before 36 months from the MFG. Date. Storage: Keep in a cool and Dry Place. Physical Appearance: Pre-Mix Powder form. Colour & Taste: Brown and Coffee taste.",
+    "packageSize": "20 g sachet × 25 per bag"
   },
   "ganocelium-gl-90": {
     "name": "Ganocelium (GL-90) Capsule",
@@ -148,5 +152,23 @@
     "status": "upcoming",
     "packageSize": "70 gm",
     "description": "Reishi Mushroom Powder. Ingredients: Ganoderma Lucidum Mycelium 42.0 g (60%); Ganoderma Lucidum Fruit body 28.0 g (40%). Dosage: Mix 1 scoop – 1 2/3 scoops (3.0 g- 5.0 g) of powder with 100 ml of warm water. Stir well and consume immediately once daily. Category in Nepal: Dietary Supplement. Caution: This product is not a drug. Shelf Life: 36 months from the MFG. Date. Storage: Store in a cool and dry place. Keep away from moisture. Avoid direct heat and sunlight. Colour: Light Brown to Dark Brown."
+  },
+  "lemonzhi": {
+    "name": "DXN Lemonzhi",
+    "type": "Coffee",
+    "status": "upcoming",
+    "description": "",
+    "packageSize": "20 g sachet × 25 per bag",
+    "featured": false,
+    "published": true
+  },
+  "zhimocha": {
+    "name": "DXN Zhimocha",
+    "type": "Coffee",
+    "status": "upcoming",
+    "description": "",
+    "packageSize": "20 g sachet × 25 per bag",
+    "featured": false,
+    "published": true
   }
 }
