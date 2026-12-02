@@ -392,7 +392,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const cards = [...stage.children];
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let offset = 0;
+      // Start the orbit with the Coffee products in view; all products continue rotating.
+      let offset = 7;
       let lastTime = performance.now();
       let paused = false;
 
