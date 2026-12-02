@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!id || seenProductIds.has(id)) return catalogue;
       seenProductIds.add(id);
 
-      const imagePath = String(product.image || "").replace(/\\\\/g, "/").trim().toLowerCase();
+      const imagePath = String(product.image || "").replace(/\\/g, "/").trim().toLowerCase();
       if (imagePath && seenImagePaths.has(imagePath)) {
         catalogue.push({ ...product, image: "" });
         return catalogue;
