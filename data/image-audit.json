@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:44:50.185Z",
+  "generatedAt": "2026-12-02T06:49:18.434Z",
   "policy": {
     "warningBytes": 1500000,
     "criticalBytes": 5000000,
@@ -317,7 +317,7 @@
       "sha256": "e2c9dd3efe84935e433db6b591a00934e961ce6cdcee4bb9a4eb0d892b774a8f"
     },
     {
-      "path": "images/products/coffee/Lingzhi Coffee 2 in 1.jpg",
+      "path": "images/products/coffee/current/Lingzhi Coffee 2 in 1.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 764609,
@@ -325,7 +325,7 @@
       "sha256": "5c426295b9b9250f45007913c633df7ad4bab4046c111fe38b510cae4f4a46f3"
     },
     {
-      "path": "images/products/coffee/Cocozhi.jpg",
+      "path": "images/products/coffee/current/Cocozhi.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 658743,
@@ -333,7 +333,7 @@
       "sha256": "39d78852dd8f4f293ba5cb4ff0d129ec9bf854c8553463af00f0c5484e3aa1d1"
     },
     {
-      "path": "images/products/coffee/Cordyceps Coffee 3 in 1.jpg",
+      "path": "images/products/coffee/current/Cordyceps Coffee 3 in 1.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 626144,
@@ -341,7 +341,7 @@
       "sha256": "e372a24c62f17319b3215e816a3b5a5a7c8aac48bb2d65c65821121e79e77f08"
     },
     {
-      "path": "images/products/coffee/Lingzhi Coffee 3 in 1.jpg",
+      "path": "images/products/coffee/current/Lingzhi Coffee 3 in 1.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 623478,
