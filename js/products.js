@@ -145,7 +145,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("data/products.json");
     if (!response.ok) throw new Error("Product data unavailable");
     const products = await response.json();
-    const items = products.filter(published);
+    const seenProductIds = new Set();
+    const seenImagePaths = new Set();
+    const items = products.filter(published).reduce((catalogue, product) => {
+      const id = String(product.id || product.name || "").trim().toLowerCase();
+      if (!id || seenProductIds.has(id)) return catalogue;
+      seenProductIds.add(id);
+
+      const imagePath = String(product.image || "").replace(/\\\\/g, "/").trim().toLowerCase();
+      if (imagePath && seenImagePaths.has(imagePath)) {
+        catalogue.push({ ...product, image: "" });
+        return catalogue;
+      }
+      if (imagePath) seenImagePaths.add(imagePath);
+      catalogue.push(product);
+      return catalogue;
+    }, []);
 
     // Normalize transparent image padding so orbit items appear consistently sized.
     const normalizeHeroOrbitImage = img => {
@@ -352,7 +367,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           const img = document.createElement("img");
           img.src = product.image;
           img.alt = product.name;
-          img.loading = index < 10 ? "eager" : "lazy";
+          img.loading = "eager";
           img.decoding = "async";
           media.appendChild(img);
           normalizeHeroOrbitImage(img);
@@ -407,8 +422,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const tick = time => {
         if (!paused && !reduceMotion) {
-          offset += Math.min(time - lastTime, 40) * 0.00042;
-          if (offset >= 1) offset -= 1;
+          offset = (offset + Math.min(time - lastTime, 40) * 0.00042) % cards.length;
         }
         lastTime = time;
         layout();
