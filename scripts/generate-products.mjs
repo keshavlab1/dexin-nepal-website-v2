@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join, relative, extname, basename } from "node:path";
 
@@ -100,10 +101,18 @@ async function scan(root) {
 
 const detected = (await Promise.all(roots.map(scan))).flat();
 const idPaths = new Map();
+const imageHashes = new Map();
 for (const product of detected) {
   const paths = idPaths.get(product.id) || [];
   paths.push(product.image);
   idPaths.set(product.id, paths);
+
+  const hash = createHash("sha256").update(await readFile(product.image)).digest("hex");
+  const previousImage = imageHashes.get(hash);
+  if (previousImage && previousImage !== product.image) {
+    throw new Error(`Duplicate image content detected in two product folders:\n- ${previousImage}\n- ${product.image}\nKeep one copy and remove or replace the duplicate.`);
+  }
+  imageHashes.set(hash, product.image);
 }
 const duplicates = [...idPaths.entries()].filter(([, paths]) => paths.length > 1);
 if (duplicates.length) {
@@ -125,7 +134,7 @@ const catalogOnly = Object.entries(details)
       name: product.name || existing.name || id,
       type: product.type || existing.type || "Nutraceuticals",
       description: product.description ?? existing.description ?? "",
-      image: product.image || existing.image || "",
+      image: product.image || "",
       packageSize: product.packageSize ?? existing.packageSize ?? "",
       status,
       featured: product.featured ?? existing.featured ?? false,
