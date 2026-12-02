@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:52:59.395Z",
+  "generatedAt": "2026-12-02T08:07:09.799Z",
   "policy": {
     "warningBytes": 1500000,
     "criticalBytes": 5000000,
@@ -7,13 +7,13 @@
     "duplicateDeletion": false
   },
   "summary": {
-    "totalFiles": 173,
-    "totalBytes": 169665594,
-    "totalMb": 161.81,
+    "totalFiles": 175,
+    "totalBytes": 169903671,
+    "totalMb": 162.03,
     "warningFiles": 34,
     "criticalFiles": 10,
     "exactDuplicateGroups": 1,
-    "productImageCount": 19
+    "productImageCount": 21
   },
   "categories": {
     "hero": {
@@ -37,9 +37,9 @@
       "mb": 26.01
     },
     "products": {
-      "files": 19,
-      "bytes": 16376836,
-      "mb": 15.62
+      "files": 21,
+      "bytes": 16614913,
+      "mb": 15.85
     },
     "logo": {
       "files": 1,
@@ -405,12 +405,28 @@
       "sha256": "1c128e494c65d812f14d108230c82398191d46eb242b4bba9b41a9f127929508"
     },
     {
+      "path": "images/products/coffee/upcoming/lemonzhi.jpg",
+      "category": "products",
+      "extension": "jpg",
+      "bytes": 192289,
+      "mb": 0.18,
+      "sha256": "9e21e3ca8f81fb358204f0009721b74d021edcac1e326362e4311b9c08e498fb"
+    },
+    {
       "path": "images/products/nutraceuticals/upcoming/Cordyceps Capsule 120.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 173713,
       "mb": 0.17,
       "sha256": "aa0a2794b6085929d80fbb7a21edf36deddff6dfb67784cbc8e24f75d413f012"
+    },
+    {
+      "path": "images/products/coffee/upcoming/zhimocha.jpg",
+      "category": "products",
+      "extension": "jpg",
+      "bytes": 45788,
+      "mb": 0.04,
+      "sha256": "d4a18b448adc1bc8ea6b99cb9271037caf94c6de019666c429d501b55a5e1a9e"
     }
   ]
 }
