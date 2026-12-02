@@ -79,10 +79,64 @@
     return 'Contributes to the successful operation of Dexin Manufacturing Nepal through responsibilities within the assigned role and department.';
   };
 
-  // Render a staff photo, falling back to initials when no photo is available.
-  const photoMarkup = p => p.photo
-    ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy" onload="this.nextElementSibling?.remove();" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false;this.nextElementSibling.setAttribute(\'aria-hidden\',\'false\');"><span class="staff-photo-placeholder" aria-hidden="true" hidden>' + esc(initials(p.name)) + '</span>'
-    : '<span class="staff-photo-placeholder" aria-hidden="true">' + esc(initials(p.name)) + '</span>';
+  // Derive a predictable filename from the employee name for automatic photo matching.
+  // Example: "Mr. Hemrak Khadka" -> "images/staff/hemrak-khadka.jpg".
+  const photoSlug = name => String(name || '')
+    .replace(/^(?:(?:Datuk\\s+Dr|Mr|Mrs|Ms|Dr)\\.?\\s+)/i, '')
+    .normalize('NFKD')
+    .replace(/[\\u0300-\\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  // Try the explicitly configured photo first, then predictable name-based filenames.
+  // Supported automatic upload formats: .jpg, .jpeg, .png, and .webp.
+  const photoCandidatesFor = p => {
+    const slug = photoSlug(p.name);
+    const automatic = slug
+      ? ['jpg', 'jpeg', 'png', 'webp'].map(ext => 'images/staff/' + slug + '.' + ext)
+      : [];
+    return [...new Set([p.photo, ...automatic].filter(Boolean))];
+  };
+
+  const photoMarkup = p => {
+    const candidates = photoCandidatesFor(p);
+    return candidates.length
+      ? '<img src="' + esc(candidates[0]) + '" data-photo-candidates="' + esc(JSON.stringify(candidates)) + '" alt="' + esc(p.name) + '" loading="lazy"><span class="staff-photo-placeholder" aria-hidden="true" hidden>' + esc(initials(p.name)) + '</span>'
+      : '<span class="staff-photo-placeholder" aria-hidden="true">' + esc(initials(p.name)) + '</span>';
+  };
+
+  // Try each candidate in turn; show initials only when no matching image exists.
+  const activatePhotoFallbacks = container => {
+    container.querySelectorAll('img[data-photo-candidates]').forEach(img => {
+      let candidates;
+      try {
+        candidates = JSON.parse(img.dataset.photoCandidates);
+      } catch (e) {
+        candidates = [];
+      }
+
+      let index = 0;
+      img.addEventListener('load', () => {
+        const placeholder = img.nextElementSibling;
+        if (placeholder) placeholder.hidden = true;
+      });
+      img.addEventListener('error', () => {
+        index += 1;
+        if (index < candidates.length) {
+          img.src = candidates[index];
+          return;
+        }
+
+        img.style.display = 'none';
+        const placeholder = img.nextElementSibling;
+        if (placeholder) {
+          placeholder.hidden = false;
+          placeholder.setAttribute('aria-hidden', 'false');
+        }
+      });
+    });
+  };
 
   // Shared staff card markup used by leadership and department members.
   const personCard = (p, isHead, extra = '') => {
@@ -202,6 +256,8 @@
       '<div class="team-profile-content" data-profile-content></div>' +
       '</div></div>';
 
+    activatePhotoFallbacks(root);
+
     // Expand one department at a time and keep the toggle indicators in sync.
     root.querySelectorAll('.department-toggle').forEach(t => {
       t.addEventListener('click', () => {
@@ -275,6 +331,7 @@
           '<div class="profile-contact"><span class="profile-unavailable">Professional email not published</span></div>' +
           '</div>';
 
+        activatePhotoFallbacks(content);
         modal.hidden = false;
         document.body.classList.add('profile-modal-open');
       });
