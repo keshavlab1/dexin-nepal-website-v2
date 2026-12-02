@@ -1,11 +1,12 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
-import { join, extname, basename } from "node:path";
+import { join, relative, extname, basename } from "node:path";
 
 const roots = [
   { folder: "images/products/coffee", type: "Coffee" },
   { folder: "images/products/nutraceuticals", type: "Nutraceuticals" }
 ];
-const allowed = new Set([".jpg",".jpeg",".png",".webp",".avif"]);
+const allowed = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const statuses = new Set(["current", "upcoming"]);
 
 function slugFromFilename(name) {
   return basename(name, extname(name))
@@ -22,6 +23,10 @@ function titleFromFilename(name) {
     .trim();
 }
 
+function normalizePath(path) {
+  return path.split("\\").join("/");
+}
+
 const details = JSON.parse(await readFile("data/product-details.json", "utf8"));
 let existingProducts = [];
 try {
@@ -31,59 +36,108 @@ try {
 }
 const existingById = new Map(existingProducts.map(product => [product.id, product]));
 
-async function scan(folder, type) {
+async function walk(folder) {
+  let entries;
   try {
-    const entries = await readdir(folder, { withFileTypes: true });
-    return entries
-      .filter(entry => entry.isFile() && allowed.has(extname(entry.name).toLowerCase()))
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map(entry => {
-        const id = slugFromFilename(entry.name);
-        const known = details[id];
-        const existing = existingById.get(id) || {};
-        return {
-          id,
-          name: known?.name || titleFromFilename(entry.name),
-          type: known?.type || type,
-          description: known?.description || "",
-          image: join(folder, entry.name).replaceAll("\\", "/"),
-          packageSize: known?.packageSize || "",
-          status: known?.status || "current",
-          featured: known?.featured ?? existing.featured ?? false,
-          upcoming: known?.status === "upcoming",
-          published: known?.published ?? existing.published ?? true,
-          ...(known?.topCategory || existing.topCategory
-            ? { topCategory: known?.topCategory || existing.topCategory }
-            : {})
-        };
-      });
-  } catch {
-    return [];
+    entries = await readdir(folder, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
   }
+
+  const files = [];
+  entries.sort((a, b) => a.name.localeCompare(b.name, undefined, {
+    numeric: true,
+    sensitivity: "base"
+  }));
+
+  for (const entry of entries) {
+    const fullPath = join(folder, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...await walk(fullPath));
+    } else if (entry.isFile() && allowed.has(extname(entry.name).toLowerCase())) {
+      files.push(fullPath);
+    }
+  }
+  return files;
 }
 
-const detected = (await Promise.all(roots.map(root => scan(root.folder, root.type)))).flat();
+async function scan(root) {
+  const files = await walk(root.folder);
+  return files.map(file => {
+    const filename = file.split(/[\\/]/).pop();
+    const id = slugFromFilename(filename);
+    const known = details[id] || {};
+    const existing = existingById.get(id) || {};
+    const relativePath = normalizePath(relative(root.folder, file));
+    const pathParts = relativePath.split("/");
+    const folderStatus = pathParts.length > 1 &&
+      statuses.has(pathParts[0].toLowerCase())
+      ? pathParts[0].toLowerCase()
+      : null;
+
+    // A current/upcoming folder overrides status metadata. Legacy root-level
+    // images keep their existing status until they are moved into a status folder.
+    const status = folderStatus || known.status || existing.status || "current";
+
+    return {
+      id,
+      name: known.name || existing.name || titleFromFilename(filename),
+      type: known.type || existing.type || root.type,
+      description: known.description ?? existing.description ?? "",
+      image: normalizePath(file),
+      packageSize: known.packageSize ?? existing.packageSize ?? "",
+      status,
+      featured: known.featured ?? existing.featured ?? false,
+      upcoming: status === "upcoming",
+      published: known.published ?? existing.published ?? true,
+      ...(known.topCategory || existing.topCategory
+        ? { topCategory: known.topCategory || existing.topCategory }
+        : {})
+    };
+  });
+}
+
+const detected = (await Promise.all(roots.map(scan))).flat();
+const idPaths = new Map();
+for (const product of detected) {
+  const paths = idPaths.get(product.id) || [];
+  paths.push(product.image);
+  idPaths.set(product.id, paths);
+}
+const duplicates = [...idPaths.entries()].filter(([, paths]) => paths.length > 1);
+if (duplicates.length) {
+  const message = duplicates
+    .map(([id, paths]) => `- ${id}: ${paths.join(", ")}`)
+    .join("\\n");
+  throw new Error(`Duplicate product image IDs detected. Keep only one image per product ID:\\n${message}`);
+}
+
 const detectedIds = new Set(detected.map(product => product.id));
 
 const catalogOnly = Object.entries(details)
   .filter(([id]) => !detectedIds.has(id))
-  .map(([id, product]) => ({
-    id,
-    name: product.name,
-    type: product.type,
-    description: product.description || "",
-    image: product.image || "",
-    packageSize: product.packageSize || "",
-    status: product.status || "review",
-    featured: product.featured ?? existingById.get(id)?.featured ?? false,
-    upcoming: product.status === "upcoming",
-    published: product.published ?? existingById.get(id)?.published ?? true,
-    ...(product.topCategory || existingById.get(id)?.topCategory
-      ? { topCategory: product.topCategory || existingById.get(id)?.topCategory }
-      : {})
-  }));
+  .map(([id, product]) => {
+    const existing = existingById.get(id) || {};
+    const status = product.status || existing.status || "review";
+    return {
+      id,
+      name: product.name || existing.name || id,
+      type: product.type || existing.type || "Nutraceuticals",
+      description: product.description ?? existing.description ?? "",
+      image: product.image || existing.image || "",
+      packageSize: product.packageSize ?? existing.packageSize ?? "",
+      status,
+      featured: product.featured ?? existing.featured ?? false,
+      upcoming: status === "upcoming",
+      published: product.published ?? existing.published ?? true,
+      ...(product.topCategory || existing.topCategory
+        ? { topCategory: product.topCategory || existing.topCategory }
+        : {})
+    };
+  });
 
 const products = [...detected, ...catalogOnly];
 
 await writeFile("data/products.json", JSON.stringify(products, null, 2) + "\n");
-console.log(`Generated ${products.length} products from image manifest + product details.`);
+console.log(`Generated ${products.length} products from image folders + product details.`);
