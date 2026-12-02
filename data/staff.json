@@ -28,7 +28,11 @@
   "departments": [
     {
       "name": "HR & Admin",
-      "head": null,
+      "head": {
+        "name": "Mr. Hemrak Khadka",
+        "role": "HR & Admin Manager",
+        "photo": null
+      },
       "members": [
         {
           "name": "Mr. Durgadas Mishra",
@@ -219,16 +223,20 @@
           "photo": "images/staff/sandeep-chaudhary.png"
         },
         {
-          "name": "Ms. Aastha Shrivastav",
-          "role": "QC Officer Coffee",
-          "photo": "images/staff/aastha-shrivastav.jpeg"
-        },
-        {
           "name": "Mr. Gopi Krishna Aryal",
           "role": "Microbiologist",
           "photo": null
         }
       ]
+    }
+  ],
+  "archivedStaff": [
+    {
+      "name": "Ms. Aastha Shrivastav",
+      "role": "QC Officer Coffee",
+      "photo": "images/staff/aastha-shrivastav.jpeg",
+      "department": "Quality Control",
+      "status": "archived"
     }
   ]
 }
