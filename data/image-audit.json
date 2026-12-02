@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:49:18.434Z",
+  "generatedAt": "2026-12-02T06:52:59.395Z",
   "policy": {
     "warningBytes": 1500000,
     "criticalBytes": 5000000,
@@ -261,7 +261,7 @@
   ],
   "productImages": [
     {
-      "path": "images/products/nutraceuticals/Spirulina 50g Powder.png",
+      "path": "images/products/nutraceuticals/current/Spirulina 50g Powder.png",
       "category": "products",
       "extension": "png",
       "bytes": 1646951,
@@ -269,7 +269,7 @@
       "sha256": "ad278a58ef5a182a333e22dedadc7dc478534f824f29fbbf0d6ca934c33d3711"
     },
     {
-      "path": "images/products/nutraceuticals/Spirulina 120 Tablet.png",
+      "path": "images/products/nutraceuticals/current/Spirulina 120 Tablet.png",
       "category": "products",
       "extension": "png",
       "bytes": 1611594,
@@ -277,7 +277,7 @@
       "sha256": "2e5efb2f9d0d892d2639198f9835e9bd46798a2b34032e12bd6244c2b7960432"
     },
     {
-      "path": "images/products/nutraceuticals/Spirulina 120 Capsule .png",
+      "path": "images/products/nutraceuticals/current/Spirulina 120 Capsule .png",
       "category": "products",
       "extension": "png",
       "bytes": 1599946,
@@ -285,7 +285,7 @@
       "sha256": "52091e376f1c609a9d34719daa4c5a78b062799ff05b0f8a592166a310f3a757"
     },
     {
-      "path": "images/products/nutraceuticals/Spirulina 360 Tablet  .png",
+      "path": "images/products/nutraceuticals/current/Spirulina 360 Tablet  .png",
       "category": "products",
       "extension": "png",
       "bytes": 1584304,
@@ -293,7 +293,7 @@
       "sha256": "9482cd475eddef9c7bdc664e88f8b3222fca7b3c8b618503a8bcc642db222bc5"
     },
     {
-      "path": "images/products/nutraceuticals/Spirulina 360 Capsule .png",
+      "path": "images/products/nutraceuticals/current/Spirulina 360 Capsule .png",
       "category": "products",
       "extension": "png",
       "bytes": 1551291,
@@ -301,7 +301,7 @@
       "sha256": "61f6ff1c725bf2f2d9675e970daf40860ed405fa27664e1d7ffad6f0f3cf5c99"
     },
     {
-      "path": "images/products/nutraceuticals/Ganocelium (GL-360) Capsule.jpg",
+      "path": "images/products/nutraceuticals/upcoming/Ganocelium (GL-360) Capsule.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 1543513,
@@ -309,7 +309,7 @@
       "sha256": "7334f61cac0763ca7f42fb5dfab914ce8717d2a5391d314687ff16ca1cb15f9e"
     },
     {
-      "path": "images/products/nutraceuticals/Reishi Gano (RG-360) Capsule .png",
+      "path": "images/products/nutraceuticals/upcoming/Reishi Gano (RG-360) Capsule .png",
       "category": "products",
       "extension": "png",
       "bytes": 1513265,
@@ -349,7 +349,7 @@
       "sha256": "a70c02e4c16bed7ab0ff5d30e70389a3772c65edeb3715fe1386b9292c68195a"
     },
     {
-      "path": "images/products/nutraceuticals/Reishi Gano RG-90.jpg",
+      "path": "images/products/nutraceuticals/current/Reishi Gano RG-90.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 455454,
@@ -357,7 +357,7 @@
       "sha256": "2e3c685c098cc616f2e8b2dfd3a737ef6a6f36a997a25c7354147808bb73f21e"
     },
     {
-      "path": "images/products/nutraceuticals/Cordyceps Capsule 360.jpg",
+      "path": "images/products/nutraceuticals/upcoming/Cordyceps Capsule 360.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 443997,
@@ -365,7 +365,7 @@
       "sha256": "4b4f22890e7fb93c52c8102926d2722a216574cc3d098cd3dd19b53ae6ef5878"
     },
     {
-      "path": "images/products/nutraceuticals/LionsMane Capsule 360.jpg",
+      "path": "images/products/nutraceuticals/upcoming/LionsMane Capsule 360.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 403396,
@@ -373,7 +373,7 @@
       "sha256": "a7cd676438113b47836b0a515befbde3b63cdd9795c597bb85ee57408f58d846"
     },
     {
-      "path": "images/products/nutraceuticals/Ganocelium GL-90.jpg",
+      "path": "images/products/nutraceuticals/current/Ganocelium GL-90.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 365198,
@@ -381,7 +381,7 @@
       "sha256": "b3807397855e4823337fbb6bb32199d3150f629d2e3028e11175bd2cba5d3826"
     },
     {
-      "path": "images/products/nutraceuticals/LionsMane120 Tablet.jpg",
+      "path": "images/products/nutraceuticals/upcoming/LionsMane120 Tablet.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 286064,
@@ -389,7 +389,7 @@
       "sha256": "c4710977fcfcdd562cc761146d2a5dc3541f0f8438e0dcc286391d9bf322214e"
     },
     {
-      "path": "images/products/nutraceuticals/LionsMane Tablets 360.jpg",
+      "path": "images/products/nutraceuticals/upcoming/LionsMane Tablets 360.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 268424,
@@ -397,7 +397,7 @@
       "sha256": "e06855159992c00756f493bacc045f54367e4dc4f31eee5dc8b1b2d203ad7f30"
     },
     {
-      "path": "images/products/nutraceuticals/Cordyceps Tablets 360.jpg",
+      "path": "images/products/nutraceuticals/upcoming/Cordyceps Tablets 360.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 256752,
@@ -405,7 +405,7 @@
       "sha256": "1c128e494c65d812f14d108230c82398191d46eb242b4bba9b41a9f127929508"
     },
     {
-      "path": "images/products/nutraceuticals/Cordyceps Capsule 120.jpg",
+      "path": "images/products/nutraceuticals/upcoming/Cordyceps Capsule 120.jpg",
       "category": "products",
       "extension": "jpg",
       "bytes": 173713,
